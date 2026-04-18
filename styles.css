@@ -1,0 +1,251 @@
+/*
+Name: 김윤재
+Date: 2026-04-19
+Section: Styles
+File Description: 황당한 지각 사유 자판기 스타일 시트입니다.
+*/
+
+:root {
+  --bg-color: #101522;
+  --panel-color: #1a2236;
+  --panel-border: #344263;
+  --accent-color: #ffc857;
+  --accent-strong: #ff9f1c;
+  --text-color: #f5f7ff;
+  --muted-color: #b7c2dd;
+  --success-color: #8bd3a8;
+  --shadow-color: rgba(0, 0, 0, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-color);
+  background:
+    radial-gradient(circle at top, rgba(255, 200, 87, 0.14), transparent 35%),
+    linear-gradient(135deg, #0c1220, #131a2b 48%, #1b2440);
+}
+
+.page-shell {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 40px;
+}
+
+.hero {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent-color);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+}
+
+.hero-copy {
+  max-width: 680px;
+  margin: 12px 0 0;
+  color: var(--muted-color);
+  line-height: 1.6;
+}
+
+.content-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background-color: rgba(26, 34, 54, 0.92);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  box-shadow: 0 16px 36px var(--shadow-color);
+}
+
+.control-panel,
+.result-panel,
+.history-panel {
+  flex: 1 1 300px;
+  min-width: 280px;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.control-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.control-field {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted-color);
+}
+
+.control-field span {
+  font-size: 0.95rem;
+}
+
+select,
+button {
+  font: inherit;
+}
+
+select {
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--text-color);
+  background-color: #11182a;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.primary-button {
+  color: #1b1b1b;
+  background-color: var(--accent-color);
+  font-weight: 700;
+}
+
+.secondary-button {
+  color: var(--text-color);
+  background-color: #27314d;
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.primary-button:focus-visible,
+.secondary-button:focus-visible {
+  transform: translateY(-1px);
+}
+
+.primary-button.is-armed {
+  background-color: var(--accent-strong);
+}
+
+.hint-text {
+  margin: 0;
+  color: var(--muted-color);
+  line-height: 1.5;
+}
+
+.status-badge,
+.history-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #0d1627;
+  background-color: var(--success-color);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.excuse-stage {
+  display: flex;
+  min-height: 220px;
+}
+
+.excuse-card {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 200, 87, 0.18), rgba(139, 211, 168, 0.08));
+  border: 1px solid rgba(255, 200, 87, 0.28);
+  text-align: center;
+}
+
+.excuse-card p {
+  margin: 0;
+  line-height: 1.7;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+}
+
+.excuse-card-empty {
+  color: var(--muted-color);
+  background: rgba(17, 24, 42, 0.75);
+  border-style: dashed;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-item {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background-color: #11182a;
+  border: 1px solid rgba(183, 194, 221, 0.14);
+  color: var(--muted-color);
+  line-height: 1.5;
+}
+
+.history-item strong {
+  color: var(--text-color);
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    width: min(100% - 24px, 1100px);
+    padding-top: 24px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}

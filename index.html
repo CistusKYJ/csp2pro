@@ -1,0 +1,81 @@
+<!--
+Name: 김윤재
+File : index.html
+Date: 2026-04-19
+Section: Main
+File Description: 황당한 지각 사유 자판기 메인 HTML 문서입니다.
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>황당한 지각 사유 자판기</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">Absurdist Excuse Vending Machine</p>
+      <h1>황당한 지각 사유 자판기</h1>
+      <p class="hero-copy">
+        학교나 직장에 늦었을 때, 도저히 믿을 수 없는 핑계를 랜덤 조합으로 뽑아보세요.
+      </p>
+    </header>
+
+    <main class="content-layout">
+      <section class="panel control-panel" aria-labelledby="controls-title">
+        <h2 id="controls-title">핑계 설정</h2>
+        <div class="control-grid">
+          <label class="control-field" for="tone-select">
+            <span>분위기</span>
+            <select id="tone-select">
+              <option value="dramatic">비장하게</option>
+              <option value="formal">진지하게</option>
+              <option value="chaotic">완전 혼란스럽게</option>
+            </select>
+          </label>
+
+          <label class="control-field" for="target-select">
+            <span>대상</span>
+            <select id="target-select">
+              <option value="school">학교</option>
+              <option value="work">직장</option>
+              <option value="general">어디든</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button id="generate-button" class="primary-button" type="button">핑계 뽑기</button>
+          <button id="clear-history-button" class="secondary-button" type="button">기록 비우기</button>
+        </div>
+
+        <p class="hint-text">팁: 스페이스바를 눌러도 새 핑계를 만들 수 있어요.</p>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <div class="panel-heading">
+          <h2 id="result-title">오늘의 황당한 변명</h2>
+          <span id="status-badge" class="status-badge">대기 중</span>
+        </div>
+
+        <div id="excuse-stage" class="excuse-stage" aria-live="polite">
+          <article class="excuse-card excuse-card-empty">
+            <p>버튼을 눌러 말도 안 되는 지각 사유를 받아보세요.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel history-panel" aria-labelledby="history-title">
+        <div class="panel-heading">
+          <h2 id="history-title">최근 생성 기록</h2>
+          <span class="history-count" id="history-count">0개</span>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
